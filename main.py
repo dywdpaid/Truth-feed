@@ -11,7 +11,7 @@ def home():
 @app.get("/feed")
 def feed():
     api = Api(require_auth=False)
-    result = api.trending()
+    result = list(api.trending())
 
     if isinstance(result, dict):
         posts = (
