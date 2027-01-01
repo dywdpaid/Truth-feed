@@ -10,13 +10,7 @@ def home():
 
 @app.get("/feed")
 def feed():
-    api = Api(
-        username=None,
-        password=None,
-        token=None,
-        require_auth=False
-    )
-
+    api = Api(require_auth=False)
     result = api.trending()
 
     if isinstance(result, dict):
